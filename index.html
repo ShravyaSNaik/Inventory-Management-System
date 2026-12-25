@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; font-family: Arial, sans-serif; }
+        .container { max-width: 800px; margin-top: 50px; }
+        .card { margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .btn-custom { background-color: #007bff; color: white; }
+        .btn-custom:hover { background-color: #0056b3; }
+        table { background-color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mb-4">Inventory Management System</h1>
+
+        <!-- Add Product Form -->
+        <div class="card">
+            <div class="card-header">Add New Product</div>
+            <div class="card-body">
+                <form id="add-product-form">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Price</label>
+                        <input type="number" class="form-control" id="price" step="0.01" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Category</label>
+                        <input type="text" class="form-control" id="category" required>
+                    </div>
+                    <button type="submit" class="btn btn-custom">Add Product</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- View Inventory -->
+        <div class="card">
+            <div class="card-header">Current Inventory</div>
+            <div class="card-body">
+                <button id="load-inventory" class="btn btn-custom mb-3">Load Inventory</button>
+                <table class="table table-striped" id="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product</th>
+                            <th>Supplier</th>
+                            <th>Quantity</th>
+                            <th>Date Added</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Search Products -->
+        <div class="card">
+            <div class="card-header">Search Products by Category</div>
+            <div class="card-body">
+                <input type="text" id="search-category" class="form-control mb-3" placeholder="Enter category (e.g., Electronics)">
+                <button id="search-btn" class="btn btn-custom">Search</button>
+                <div id="search-results"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
